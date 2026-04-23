@@ -1,26 +1,276 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Mobile-first responsive base styles */
+@layer base {
+  /* Default to mobile styles, override for larger screens */
+  html {
+    font-size: 14px;
+  }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Tablet and up */
+  @media (min-width: 640px) {
+    html {
+      font-size: 15px;
+    }
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Desktop and up */
+  @media (min-width: 1024px) {
+    html {
+      font-size: 16px;
+    }
+  }
+
+  /* Large desktop */
+  @media (min-width: 1280px) {
+    html {
+      font-size: 16px;
+    }
   }
 }
 
+:root {
+  color-scheme: dark;
+  
+  /* Remember Tree Cosmic Color Variables */
+  --techno-bg: #0a0a0f;
+  --techno-surface: rgba(255, 255, 255, 0.05);
+  --techno-text: #e0e0e8;
+  --techno-text-soft: rgba(224, 224, 232, 0.7);
+  --techno-red: #FB7185;
+  --techno-red-solid: #EF4444;
+  
+  /* Tree Glow Colors */
+  --tree-glow-blue: #87CEEB;
+  --tree-glow-purple: #E0B0FF;
+  --tree-glow-white: #FFFFFF;
+  --tree-energy-blue: #22D3EE;
+  --tree-energy-orange: #FB7185;
+  
+  /* Philosopher Colors */
+  --neosocrates: #22D3EE;
+  --kant: #FBBF24;
+  --nietzsche: #FB7185;
+  --simone: #A78BFA;
+  
+  /* Shadows - Glow effects for dark theme */
+  --shadow-techno: 0 10px 40px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-capsule: 0 0 30px rgba(135, 206, 235, 0.2), 0 18px 45px rgba(0, 0, 0, 0.8);
+  --shadow-glow: 0 0 40px rgba(135, 206, 235, 0.3), 0 0 80px rgba(224, 176, 255, 0.2);
+  
+  /* Transitions */
+  --transition-fast: 150ms ease-in-out;
+  --transition-base: 200ms ease-in-out;
+  --transition-slow: 300ms ease-in-out;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-y: auto;
+  height: 100%;
+  overscroll-behavior: contain;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--techno-bg);
+  color: var(--techno-text);
+  font-family: 'Inter', 'system-ui', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  font-weight: 200;
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+  overflow-y: auto;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  isolation: isolate;
+  overflow-y: auto;
+  overflow-x: visible;
+  touch-action: pan-y;
+}
+
+#root > * {
+  position: relative;
+  height: auto;
+  min-height: auto;
+}
+
+/* Scroll container for center panel */
+.scroll-container {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+.container-responsive {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-responsive {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-responsive {
+    max-width: 1024px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+.flex-col-responsive {
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .flex-col-responsive {
+    flex-direction: row;
+  }
+}
+
+/* Hide scrollbar but keep functionality for touch */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar styles for the center panel */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-thumb-treeGlowBlue\/40 {
+  scrollbar-color: rgba(135, 206, 235, 0.4) transparent;
+}
+
+.scrollbar-thumb-treeGlowBlue\/60 {
+  scrollbar-color: rgba(135, 206, 235, 0.6) transparent;
+}
+
+.scrollbar-track-transparent {
+  scrollbar-track-color: transparent;
+}
+
+/* Webkit scrollbar styles */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(135, 206, 235, 0.4);
+  border-radius: 2px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(135, 206, 235, 0.6);
+}
+
+/* Hide scrollbar but keep functionality for touch */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar styles for the center panel */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-thumb-treeGlowBlue\/40 {
+  scrollbar-color: rgba(135, 206, 235, 0.4) transparent;
+}
+
+.scrollbar-thumb-treeGlowBlue\/60 {
+  scrollbar-color: rgba(135, 206, 235, 0.6) transparent;
+}
+
+.scrollbar-track-transparent {
+  scrollbar-track-color: transparent;
+}
+
+/* Webkit scrollbar styles */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(135, 206, 235, 0.4);
+  border-radius: 2px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(135, 206, 235, 0.6);
+}
+
+/* Custom scrollbar using theme colors */
+@layer utilities {
+  .scrollbar-cyan {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(135, 206, 235, 0.4) transparent;
+  }
+  
+  .scrollbar-cyan::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  
+  .scrollbar-cyan::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-cyan::-webkit-scrollbar-thumb {
+    background: rgba(135, 206, 235, 0.4);
+    border-radius: 2px;
+  }
+  
+  .scrollbar-cyan::-webkit-scrollbar-thumb:hover {
+    background: rgba(135, 206, 235, 0.6);
+  }
 }
